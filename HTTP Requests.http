@@ -1,2 +1,2 @@
 GET
-    localhost:9078/v1/api/chat?message =Hello, how are you?
+    http://localhost:9078/v1/api/chat?message=Hello are you there?
