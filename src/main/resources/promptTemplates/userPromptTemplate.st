@@ -1,0 +1,1 @@
+Hello, Give me some Java 25 trivia questions with answers.
