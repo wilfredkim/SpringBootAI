@@ -5,3 +5,7 @@ Accept: application/json
 GET
     http://localhost:9078/v1/api/chat?message=Hello are you there?
 
+
+###
+GET
+    http://localhost:9078/v1/api/prompt/chat?message=Hello are you there?
