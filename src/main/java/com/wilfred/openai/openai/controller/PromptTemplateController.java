@@ -1,5 +1,6 @@
 package com.wilfred.openai.openai.controller;
 
+import com.wilfred.openai.openai.advisors.TokenUsageAdvisors;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -23,7 +24,9 @@ public class PromptTemplateController {
 
     @GetMapping("/chat")
     public String chat(@RequestParam("customerName") String customerName, @RequestParam("customerMessage") String customerMessage) {
-        return chatClient.prompt()
+        return chatClient
+                .prompt()
+                .advisors(new TokenUsageAdvisors())
                 .user(promptUserSpec ->
                         promptUserSpec.text(userPromptTemplate)
                                 .param("customerName", customerName)
